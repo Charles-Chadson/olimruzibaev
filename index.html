@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Olim Ruzibaev, Senior Product Designer (UI/UX) based in Tashkent.">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Olim Ruzibaev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one monospace grid, full-bleed 1px rules split every section; a narrow index column on lists, a meta rail on About, two halves on Contact. */
+:root{
+  --bg:#ffffff; --fg:#0f0f10; --fg2:#4d4d52; --muted:#9a9aa0; --faint:#c4c4c9;
+  --line:#e4e4e7; --line2:#d6d6db; --pill:#f1f1f2; --hover:#fafafb; --ok:#2f9e5a;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gx:max(clamp(16px,2.9vw,36px), env(safe-area-inset-left,0px));
+  --gxr:max(clamp(16px,2.9vw,36px), env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d0d0e; --fg:#ededee; --fg2:#b3b3b8; --muted:#76767c; --faint:#4a4a50;
+  --line:#232326; --line2:#323236; --pill:#1b1b1d; --hover:#121214; --ok:#4cc27c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0d0e; --fg:#ededee; --fg2:#b3b3b8; --muted:#76767c; --faint:#4a4a50;
+  --line:#232326; --line2:#323236; --pill:#1b1b1d; --hover:#121214; --ok:#4cc27c; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:13.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+::selection{background:var(--fg);color:var(--bg)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  padding-block:16px;padding-left:var(--gx);padding-right:var(--gxr);border-top:1px solid var(--line)}
+.brand{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.status{justify-self:end;display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.dot{position:relative;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.2);opacity:0}}
+.nav{position:relative;display:flex;gap:4px}
+.nav-ind{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--pill);border-radius:2px;
+  transition:transform .5s var(--ease),width .5s var(--ease);z-index:0}
+.tab{position:relative;z-index:1;padding:10px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);
+  transition:color .25s;white-space:nowrap}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);font-weight:600}
+
+/* views */
+.view{animation:none}
+.view.enter .stag{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.view.leave{opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.ph{padding-block:clamp(48px,7vw,84px) clamp(28px,3.5vw,40px);padding-left:var(--gx);padding-right:var(--gxr);border-bottom:1px solid var(--line)}
+.ph h1{margin:0;font-weight:500;font-size:clamp(38px,5.6vw,76px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* list rows (projects + case studies) */
+.row{display:grid;grid-template-columns:calc(var(--gx) + 28px) minmax(0,1fr);border-bottom:1px solid var(--line);transition:background .35s}
+.row:hover,.row.open{background:var(--hover)}
+.num{padding:30px 0 0 var(--gx);border-right:1px solid var(--line);font-size:11.5px;color:var(--faint);transition:color .3s;font-variant-numeric:tabular-nums}
+.row:hover .num,.row.open .num{color:var(--fg)}
+.body{min-width:0;padding:28px var(--gxr) 34px 30px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;width:100%}
+.head-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ttl{font-size:clamp(15px,1.5vw,18px);font-weight:500;line-height:1.35;color:var(--fg);transition:transform .4s var(--ease)}
+.row:hover .ttl{transform:translateX(3px)}
+.date{font-size:13px;color:var(--fg2);font-weight:500;font-variant-numeric:tabular-nums}
+.desc{color:var(--muted);max-width:68ch;margin-top:-2px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.tag{border:1px solid var(--line2);padding:3px 11px;font-size:11px;letter-spacing:.05em;color:var(--muted);transition:border-color .3s,color .3s}
+.row:hover .tag{border-color:var(--faint);color:var(--fg2)}
+.side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:20px}
+.mode{font-style:italic;font-size:13px;color:var(--fg2);white-space:nowrap}
+.tog{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.row:hover .tog{color:var(--fg)}
+.tog-txt{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .4s var(--ease)}
+.row:hover .tog-txt,.row.open .tog-txt,.head:focus-visible .tog-txt{opacity:1;transform:none}
+.plus{position:relative;width:13px;height:13px;transition:transform .45s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:6px;height:1px}
+.plus::after{transform:rotate(90deg)}
+.row.open .plus{transform:rotate(135deg)}
+
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.row.open .panel{grid-template-rows:1fr}
+.panel-in{overflow:hidden;min-height:0}
+.detail{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:28px 56px;
+  opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .45s var(--ease)}
+.row.open .detail{opacity:1;transform:none;transition-delay:.12s}
+.detail p{margin:0;color:var(--fg2);max-width:66ch;line-height:1.75}
+.dcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dcol + .dcol{gap:18px}
+.did{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.did li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg2);line-height:1.65}
+.did li:first-child{border-top:1px solid var(--line)}
+.did li span{color:var(--faint);font-size:11px;padding-top:2px;font-variant-numeric:tabular-nums}
+.kv{display:flex;flex-direction:column;gap:4px}
+.kv b{font-weight:400;color:var(--fg);font-size:13px}
+.steps{counter-reset:s}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,24%)}
+.about-main{min-width:0;padding-left:var(--gx);padding-right:clamp(20px,3vw,42px)}
+.about-main > section{padding-block:36px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.about-main > section:last-child{border-bottom:0}
+.lead{margin:0;font-size:14.5px;line-height:1.75;color:var(--fg2);max-width:110ch}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{margin:0;font-size:14px;line-height:1.85;color:var(--fg2);max-width:110ch}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1px solid var(--line2);padding:8px 15px;font-size:12.5px;letter-spacing:.04em;color:var(--fg2);transition:border-color .25s,background .25s,color .25s,transform .35s var(--ease)}
+.chip:hover{border-color:var(--fg);color:var(--fg);background:var(--pill);transform:translateY(-2px)}
+.links{display:flex;flex-wrap:wrap;gap:14px 36px}
+.lnk{font-size:12.5px;letter-spacing:.05em;color:var(--muted);display:inline-flex;gap:8px;align-items:baseline;transition:color .25s}
+.lnk i{font-style:normal;display:inline-block;transition:transform .35s var(--ease)}
+.lnk:hover{color:var(--fg)}
+.lnk:hover i{transform:translate(2px,-2px)}
+.rail{border-left:1px solid var(--line);padding:40px var(--gxr) 40px 24px;display:flex;flex-direction:column;gap:34px}
+.rail .kv b{font-size:14px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;min-height:60vh}
+.c-left{padding-block:clamp(40px,6vw,72px);padding-left:var(--gx);padding-right:32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:30px;min-width:0}
+.c-left h2{margin:0;font-weight:400;font-size:clamp(36px,5.2vw,72px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.c-left p{margin:0;color:var(--fg2);line-height:1.85;max-width:44ch;font-size:13.5px}
+.reach{display:flex;flex-direction:column;gap:18px;margin-top:28px;align-items:flex-start}
+.reach-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.under{display:inline-flex;gap:10px;align-items:baseline;font-size:14px;padding-bottom:6px;border-bottom:1px solid var(--fg);background:linear-gradient(var(--pill),var(--pill)) no-repeat left bottom / 0 100%;transition:background-size .45s var(--ease);word-break:break-all}
+.under i{font-style:normal;display:inline-block;transition:transform .35s var(--ease)}
+.under:hover{background-size:100% 100%}
+.under:hover i{transform:translate(2px,-2px)}
+.copy{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border:1px solid var(--line2);transition:color .2s,border-color .2s}
+.copy:hover{color:var(--fg);border-color:var(--fg)}
+.copy.done{color:var(--ok);border-color:var(--ok)}
+.c-right{padding:clamp(40px,6vw,88px) var(--gxr) 48px clamp(20px,3vw,54px);display:flex;flex-direction:column;gap:30px;min-width:0}
+.soc{display:flex;flex-direction:column}
+.soc a{display:grid;grid-template-columns:24px auto minmax(0,1fr) 16px;align-items:center;gap:18px;padding:22px 18px;border-bottom:1px solid var(--line);transition:background .3s}
+.soc a:hover{background:var(--pill)}
+.mono{width:24px;height:24px;border:1px solid var(--fg);display:grid;place-items:center;font-size:9px;font-weight:700;letter-spacing:.02em;transition:background .3s,color .3s}
+.soc a:hover .mono{background:var(--fg);color:var(--bg)}
+.soc .nm{font-size:14.5px}
+.soc .hd{justify-self:end;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.soc .ar{color:var(--muted);transition:transform .35s var(--ease),color .3s}
+.soc a:hover .ar{transform:translateX(4px);color:var(--fg)}
+
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;padding-left:var(--gx);padding-right:var(--gxr);border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot button{letter-spacing:inherit;text-transform:inherit;color:var(--muted);transition:color .2s}
+.foot button:hover{color:var(--fg)}
+
+/* responsive */
+@media (max-width:900px){
+  .top{grid-template-columns:1fr auto;row-gap:10px}
+  .nav{grid-column:1 / -1;grid-row:2;overflow-x:auto;scrollbar-width:none;margin-inline:-8px;padding-inline:0}
+  .nav::-webkit-scrollbar{display:none}
+  .tab{padding:9px 12px;font-size:11px}
+  .about{grid-template-columns:1fr}
+  .rail{border-left:0;border-top:1px solid var(--line);padding-left:var(--gx);display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .contact{grid-template-columns:1fr}
+  .c-left{border-right:0;border-bottom:1px solid var(--line);padding-right:var(--gxr)}
+  .c-right{padding-left:var(--gx)}
+  .detail{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .status span{display:none}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .num{border-right:0;padding:22px 0 0 var(--gx)}
+  .body{padding:8px var(--gxr) 28px var(--gx)}
+  .head{grid-template-columns:1fr}
+  .side{flex-direction:row;align-items:center;justify-content:space-between;order:-1}
+  .soc a{grid-template-columns:24px minmax(0,1fr) 16px;padding-inline:4px}
+  .soc .hd{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Olim Ruzibaev</div>
+  <nav class="nav" role="tablist" aria-label="Sections">
+    <div class="nav-ind" aria-hidden="true"></div>
+    <button class="tab" role="tab" id="t-about" data-view="about">About</button>
+    <button class="tab" role="tab" id="t-projects" data-view="projects">Projects</button>
+    <button class="tab" role="tab" id="t-case-studies" data-view="case-studies">Case Studies</button>
+    <button class="tab" role="tab" id="t-contact" data-view="contact">Contact</button>
+  </nav>
+  <div class="status"><i class="dot"></i><span>Available for work</span></div>
+</header>
+
+<main>
+  <!-- ABOUT -->
+  <section class="view" id="v-about" role="tabpanel" aria-labelledby="t-about">
+    <div class="ph stag" style="--i:0"><h1>Senior Product Designer<br>(UI/UX)</h1></div>
+    <div class="about">
+      <div class="about-main">
+        <section class="stag" style="--i:1">
+          <p class="lead">I work at the intersection of systems thinking and human behavior — designing products that are simple to use because they are precise in their purpose, not because complexity was removed.</p>
+        </section>
+        <section class="stag" style="--i:2">
+          <div class="label">About me</div>
+          <div class="prose">
+            <p>Hello! My name is Olim, and I'm a Product designer with over 6 years in the industry. As a product designer I take responsibility for how a product feels, looks, and functions, taking care of the entire lifecycle, from research and ideation to final delivery and iteration. I love working with large data to build information architecture and a strong foundation, aiming for long-term positive results for both stakeholders and end users. My background includes working with e-commerce, web3 platforms, business automation technology and SaaS ERP, giving me a diverse range of experience and skills.</p>
+            <p>In my free time, I enjoy learning new skills in the tech field and beyond. It helps me come up with and implement new ideas and creative solutions in my projects.</p>
+          </div>
+        </section>
+        <section class="stag" style="--i:3">
+          <div class="label">Core disciplines</div>
+          <div class="chips">
+            <span class="chip">Product Design</span><span class="chip">UX Research</span><span class="chip">Design Systems</span>
+            <span class="chip">Prototyping</span><span class="chip">Information Architecture</span><span class="chip">Design Ops</span>
+          </div>
+        </section>
+        <section class="stag" style="--i:4">
+          <div class="links">
+            <a class="lnk" href="#" data-todo>CV / Résumé <i>↗</i></a>
+            <a class="lnk" href="https://www.linkedin.com/in/olim-ruzibaev" target="_blank" rel="noopener">LinkedIn <i>↗</i></a>
+            <a class="lnk" href="#" data-todo>Dribbble <i>↗</i></a>
+            <a class="lnk" href="#" data-todo>Read.cv <i>↗</i></a>
+          </div>
+        </section>
+      </div>
+      <aside class="rail stag" style="--i:2">
+        <div class="kv"><span class="label">Location</span><b>Tashkent, Uzbekistan</b></div>
+        <div class="kv"><span class="label">Experience</span><b>6 years</b></div>
+        <div class="kv"><span class="label">Availability</span><b>Available</b></div>
+        <div class="kv"><span class="label">Timezone</span><b>CET / UTC+1</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="view" id="v-projects" role="tabpanel" aria-labelledby="t-projects" hidden>
+    <div class="ph stag" style="--i:0"><h1>Projects</h1></div>
+    <div class="list" id="projects-list"></div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="view" id="v-case-studies" role="tabpanel" aria-labelledby="t-case-studies" hidden>
+    <div class="ph stag" style="--i:0"><h1>Case Studies</h1></div>
+    <div class="list" id="cases-list"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" id="v-contact" role="tabpanel" aria-labelledby="t-contact" hidden>
+    <div class="ph stag" style="--i:0"><h1>Contact</h1></div>
+    <div class="contact">
+      <div class="c-left stag" style="--i:1">
+        <h2>Let's work<br>together.</h2>
+        <p>I'm open to full-time, hybrid and remote roles. If you have something worth building, I'd like to hear about it.</p>
+        <div class="reach">
+          <div class="reach-row">
+            <a class="under" href="mailto:charles.chadson@gmail.com" id="em">charles.chadson@gmail.com <i>↗</i></a>
+            <button class="copy" id="copy-email" data-copy="charles.chadson@gmail.com">Copy</button>
+          </div>
+          <div class="reach-row">
+            <a class="under" href="tel:+998990054070" id="ph">+998 99 005 4070 <i>↗</i></a>
+            <button class="copy" id="copy-phone" data-copy="+998 99 005 4070">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="c-right stag" style="--i:2">
+        <div class="label">Elsewhere</div>
+        <div class="soc">
+          <a href="https://www.linkedin.com/in/olim-ruzibaev" target="_blank" rel="noopener"><span class="mono">IN</span><span class="nm">LinkedIn</span><span class="hd">linkedin.com/in/olim-ruzibaev</span><span class="ar">→</span></a>
+          <a href="https://www.behance.net/charleschadson" target="_blank" rel="noopener"><span class="mono">BE</span><span class="nm">Behance</span><span class="hd">behance.net/charleschadson</span><span class="ar">→</span></a>
+          <a href="https://x.com/Olim_Rz" target="_blank" rel="noopener"><span class="mono">X</span><span class="nm">Twitter / X</span><span class="hd">@Olim_Rz</span><span class="ar">→</span></a>
+          <a href="https://t.me/Olim_Rz" target="_blank" rel="noopener"><span class="mono">TG</span><span class="nm">Telegram</span><span class="hd">t.me/Olim_Rz</span><span class="ar">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Olim Ruzibaev</span>
+  <button id="totop">Back to top ↑</button>
+</footer>
+
+<script>
+/* ---------- CONTENT: edit these to update the site ---------- */
+const PROJECTS = [
+  {
+    title: "Senior Product designer(UI/UX) - Greenwhite",
+    period: "01/2025 - present", mode: "On-Site",
+    desc: "B2B SaaS for distribution, sales, and field team management with tools for inventory control, analytics, and trade marketing.",
+    tags: ["B2B SaaS","ERP","Design Systems","Dashboards"],
+    overview: "Product design for an ERP/SFA platform used by distributors, sales managers and field teams every day.",
+    did: [
+      "Designed end-to-end flows for field sales: routes, store visits, order taking and merchandising checks.",
+      "Built and maintain the shared design system: tokens, components and usage guidelines for web and mobile.",
+      "Designed analytics dashboards for managers: plan vs. actual, territory performance and distributor KPIs.",
+      "Reworked inventory control screens: stock balances, transfers, returns and write-offs.",
+      "Run interviews and usability sessions with field reps and supervisors, and turn findings into backlog items with product and engineering."
+    ]
+  },
+  {
+    title: "Senior Product designer(UI/UX) - Humodoc",
+    period: "01/2025 - present", mode: "Hybrid",
+    desc: "Online media platform and digital magazine dedicated to the culture, art, creative industries, and heritage of Uzbekistan and Central Asia.",
+    tags: ["Media Platform","Editorial","Web","Design Systems"],
+    overview: "Design of the reading experience and the editorial system behind a digital culture magazine.",
+    did: [
+      "Designed article templates, long-form layouts, galleries and responsive typography.",
+      "Created an editorial grid and type system that works for both Latin and Cyrillic scripts.",
+      "Designed homepage curation, section pages, tags and search for discovery across the archive.",
+      "Built the component library shared by editors and developers.",
+      "Worked with the editorial team on authoring workflows in the CMS."
+    ]
+  },
+  {
+    title: "Product designer(UI/UX) - Timebooking.com",
+    period: "06/2024 - 12/2024 (6m)", mode: "Remote",
+    desc: "Online travel agency (OTA) that uses custom search algorithms to find unique and low-cost travel itineraries across flights, hotels, cars, and transfers.",
+    tags: ["Travel / OTA","Search","Booking","Design Systems"],
+    overview: "Search, results and booking flows for an OTA that combines several travel products into one trip.",
+    did: [
+      "Redesigned search and results for flights, hotels, cars and transfers, with filters tuned for price-sensitive travelers.",
+      "Designed a multi-segment itinerary view that combines several bookings into one trip.",
+      "Simplified checkout: traveler details, extras, payment and confirmation.",
+      "Set up a design system to keep the booking funnel consistent across products.",
+      "Prepared prototypes and specs for experiments with the growth team."
+    ]
+  },
+  {
+    title: "Product designer(UI/UX) - Nyx cipher",
+    period: "01/2024 - 09/2024 (8m)", mode: "Remote",
+    desc: "Process millions of real-time data points across fragmented crypto channels.",
+    tags: ["Crypto","Real-time Data","Dashboard"],
+    overview: "Real-time analytics product that brings scattered crypto data into one readable workspace.",
+    did: [
+      "Designed real-time dashboards that aggregate data from many crypto channels into one view.",
+      "Built data visualization components: live charts, heatmaps and dense tables with sorting and pinning.",
+      "Designed alert rules and notification settings so users catch signals without noise.",
+      "Defined loading, stale and missing-data states for a stream that never stops.",
+      "Worked with engineers on rendering limits for high-frequency updates."
+    ]
+  }
+];
+
+const CASES = [
+  {
+    title: "Field visit flow for sales reps",
+    period: "Greenwhite · 2025", mode: "Mobile",
+    desc: "Redesigning the daily visit routine for field sales teams so a store visit takes fewer steps on a phone.",
+    tags: ["SFA","Mobile","Field Teams","Research"],
+    context: "Field reps visit many stores a day. Each visit includes check-in, stock count, order and photo report, often with poor connectivity.",
+    problem: "The old flow was a set of separate screens. Reps jumped between them, re-entered data and lost drafts when the connection dropped.",
+    steps: ["Shadowed reps on routes and mapped every step of a real visit.","Merged the visit into one guided sequence with a progress bar.","Designed offline-first states: queued, syncing, failed, resolved.","Tested prototypes with reps and supervisors, then iterated twice."],
+    outcome: "One continuous visit flow with clear offline states, shipped as the base for further SFA modules."
+  },
+  {
+    title: "One design system for an ERP",
+    period: "Greenwhite · 2025", mode: "Web + Mobile",
+    desc: "Bringing dozens of inconsistent ERP modules onto one set of tokens, components and rules.",
+    tags: ["Design Systems","ERP","Tokens","Design Ops"],
+    context: "The platform grew module by module. Tables, forms and filters looked and behaved differently in each part of the product.",
+    problem: "Designers rebuilt the same patterns, developers shipped duplicates, and users had to relearn controls in every module.",
+    steps: ["Audited existing screens and grouped repeating patterns.","Defined tokens for color, type, spacing and density.","Built core components: data table, filters, forms, dialogs.","Wrote usage guidelines and set up a review process with developers."],
+    outcome: "A shared library that new modules now start from, with documented patterns for dense business data."
+  },
+  {
+    title: "Editorial system for Humodoc",
+    period: "Humodoc · 2025", mode: "Web",
+    desc: "A flexible layout and type system that lets editors publish long-form culture stories without a designer on every article.",
+    tags: ["Editorial","Typography","Web","CMS"],
+    context: "Humodoc publishes essays, interviews and photo stories about Central Asian culture in several languages.",
+    problem: "Each rich article needed custom design work, which slowed publishing and made the magazine feel uneven.",
+    steps: ["Studied print and digital magazines for reading patterns.","Built a modular grid and a bilingual type scale.","Designed content blocks editors can combine: quotes, galleries, footnotes.","Mapped the blocks to the CMS with the development team."],
+    outcome: "Editors assemble rich stories from ready blocks while the magazine keeps one consistent voice."
+  },
+  {
+    title: "Search that finds cheaper trips",
+    period: "Timebooking.com · 2024", mode: "Web",
+    desc: "Making combined flight, hotel and transfer itineraries easy to compare and trust.",
+    tags: ["Travel / OTA","Search","Booking"],
+    context: "The search engine builds unusual combinations of flights and ground transport to lower the price.",
+    problem: "Results with many segments looked complex and risky, so travelers hesitated to book them.",
+    steps: ["Reviewed session recordings and drop-off points in results.","Designed a compact itinerary card that explains each segment.","Added clear labels for layovers, self-transfers and baggage.","Prototyped and tested results and checkout with travelers."],
+    outcome: "Results that show how a trip fits together at a glance, and a shorter path from search to payment."
+  }
+];
+/* ------------------------------------------------------------- */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+
+function rowShell(item, i, prefix, detailHTML){
+  return `<article class="row stag" style="--i:${i+1}" id="${prefix}-${i+1}">
+    <div class="num">${pad(i+1)}</div>
+    <div class="body">
+      <button class="head" aria-expanded="false" aria-controls="${prefix}-p${i+1}" id="${prefix}-h${i+1}">
+        <span class="head-main">
+          <span class="ttl">${esc(item.title)}</span>
+          <span class="date">${esc(item.period)}</span>
+          <span class="desc">${esc(item.desc)}</span>
+          <span class="tags">${item.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span>
+        </span>
+        <span class="side">
+          <span class="mode">${esc(item.mode)}</span>
+          <span class="tog"><span class="tog-txt">Details</span><span class="plus"></span></span>
+        </span>
+      </button>
+      <div class="panel" id="${prefix}-p${i+1}" role="region" aria-labelledby="${prefix}-h${i+1}">
+        <div class="panel-in">${detailHTML}</div>
+      </div>
+    </div>
+  </article>`;
+}
+const list = (arr, wrap='did') => `<ol class="${wrap}">${arr.map((d,k)=>`<li><span>${pad(k+1)}</span><div>${esc(d)}</div></li>`).join('')}</ol>`;
+
+document.getElementById('projects-list').innerHTML = PROJECTS.map((p,i)=>{
+  const role = p.title.split(' - ')[0];
+  const company = p.title.split(' - ').slice(1).join(' - ');
+  return rowShell(p,i,'p',`<div class="detail">
+    <div class="dcol"><span class="label">Overview</span><p>${esc(p.overview)}</p>
+      <span class="label" style="margin-top:14px">What I did</span>${list(p.did)}</div>
+    <div class="dcol">
+      <div class="kv"><span class="label">Company</span><b>${esc(company)}</b></div>
+      <div class="kv"><span class="label">Role</span><b>${esc(role)}</b></div>
+      <div class="kv"><span class="label">Period</span><b>${esc(p.period)}</b></div>
+      <div class="kv"><span class="label">Format</span><b>${esc(p.mode)}</b></div>
+    </div></div>`);
+}).join('');
+
+document.getElementById('cases-list').innerHTML = CASES.map((c,i)=>rowShell(c,i,'c',`<div class="detail">
+    <div class="dcol">
+      <span class="label">Context</span><p>${esc(c.context)}</p>
+      <span class="label" style="margin-top:14px">Problem</span><p>${esc(c.problem)}</p>
+      <span class="label" style="margin-top:14px">Approach</span>${list(c.steps)}
+    </div>
+    <div class="dcol">
+      <div class="kv"><span class="label">Project</span><b>${esc(c.period)}</b></div>
+      <div class="kv"><span class="label">Platform</span><b>${esc(c.mode)}</b></div>
+      <div class="kv"><span class="label">Outcome</span><b style="color:var(--fg2);line-height:1.7">${esc(c.outcome)}</b></div>
+    </div></div>`)).join('');
+
+/* accordion: one open per list */
+document.querySelectorAll('.list').forEach(l=>{
+  l.addEventListener('click', e=>{
+    const head = e.target.closest('.head'); if(!head) return;
+    const row = head.closest('.row');
+    const willOpen = !row.classList.contains('open');
+    l.querySelectorAll('.row.open').forEach(r=>{ if(r!==row){ r.classList.remove('open'); r.querySelector('.head').setAttribute('aria-expanded','false'); }});
+    row.classList.toggle('open', willOpen);
+    head.setAttribute('aria-expanded', String(willOpen));
+    if(willOpen){
+      setTimeout(()=>{
+        const r = row.getBoundingClientRect();
+        const headerH = document.querySelector('.top').offsetHeight;
+        if(r.top < headerH || r.top > innerHeight*0.6) window.scrollTo({top: scrollY + r.top - headerH - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth'});
+      }, 260);
+    }
+  });
+});
+
+/* tabs */
+const tabs = [...document.querySelectorAll('.tab')];
+const ind = document.querySelector('.nav-ind');
+const views = ['about','projects','case-studies','contact'];
+let current = null, busy = false;
+
+function moveInd(){
+  const t = tabs.find(t=>t.dataset.view===current); if(!t) return;
+  ind.style.width = t.offsetWidth+'px';
+  ind.style.transform = `translateX(${t.offsetLeft}px)`;
+}
+function show(name, animate=true){
+  if(!views.includes(name)) name='about';
+  if(name===current || busy) return;
+  const prev = current && document.getElementById('v-'+current);
+  const next = document.getElementById('v-'+name);
+  current = name;
+  tabs.forEach(t=>{ const on=t.dataset.view===name; t.setAttribute('aria-selected',on); t.tabIndex = on?0:-1; });
+  moveInd();
+  try{ history.replaceState(null,'','#'+name); }catch(e){}
+  const reveal = ()=>{
+    if(prev){ prev.hidden = true; prev.classList.remove('leave'); }
+    next.hidden = false;
+    window.scrollTo({top:0});
+    if(animate){ next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter'); }
+    busy = false;
+  };
+  if(prev && animate){ busy = true; prev.classList.add('leave'); setTimeout(reveal, 180); }
+  else reveal();
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
+document.querySelector('.nav').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  const i = views.indexOf(current) + (e.key==='ArrowRight'?1:-1);
+  const n = views[(i+views.length)%views.length]; show(n); tabs.find(t=>t.dataset.view===n).focus();
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.addEventListener('resize',moveInd);
+if(document.fonts) document.fonts.ready.then(moveInd);
+
+show(location.hash.slice(1) || 'about', false);
+
+/* copy buttons */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const txt = b.dataset.copy;
+  const done = ()=>{ b.textContent='Copied'; b.classList.add('done'); setTimeout(()=>{b.textContent='Copy'; b.classList.remove('done');},1600); };
+  const fallback = ()=>{ const a = b.previousElementSibling; const r=document.createRange(); r.selectNodeContents(a); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected'; setTimeout(()=>b.textContent='Copy',1600); };
+  try{ navigator.clipboard.writeText(txt).then(done, fallback); }catch(e){ fallback(); }
+}));
+document.querySelectorAll('[data-todo]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+document.getElementById('totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
