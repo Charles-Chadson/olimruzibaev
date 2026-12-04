@@ -1,0 +1,46 @@
+# Deploys the site to olim.work on every push to main.
+#
+# GitHub uploads the files to the server and switches to them; nothing is built.
+# DEPLOY_KEY may only upload to /srv/olim/releases and run deploy-activate olim.
+# nginx config: deploy/olim.work.conf (installed on the server by hand).
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Two deploys at once would race each other switching `current`.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  PROJECT: olim
+  SERVER: deploy@78.47.118.245
+  # The server's host key: GitHub checks it is talking to this exact server.
+  KNOWN_HOST: 78.47.118.245 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINe3mlBnauRZK0KNjhdpWPFwQKD6jo6D738fEm84QYwn
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Deploy key
+        run: |
+          install -d -m 700 ~/.ssh
+          echo "$KNOWN_HOST" > ~/.ssh/known_hosts
+          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      # A build is named after the short commit hash: it shows what is running
+      # and is what you roll back to.
+      - name: Upload
+        run: |
+          release=${GITHUB_SHA::12}
+          rsync -az --delete --chmod=Da+rx,Fa+r \
+            --exclude=.git --exclude=.github --exclude=deploy \
+            ./ "$SERVER:/srv/$PROJECT/releases/$release/"
+          ssh "$SERVER" sudo deploy-activate "$PROJECT" "$release"
