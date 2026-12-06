@@ -26,6 +26,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 a{color:inherit;text-decoration:none}
 
 header{position:fixed;inset:0 0 auto;z-index:20;height:calc(var(--hd) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--px) 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--bg);border-bottom:1px solid var(--line)}
+.menu{display:contents}
+.burger{display:none}
 .logo{--line-dur:300ms;--ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.22,1,.36,1);display:inline-flex;padding:6px;margin:-6px;border-radius:4px;transition:transform 200ms var(--ease)}
 .logo svg{display:block;overflow:visible;width:50.68px;height:24px}
 .logo path{transform-box:fill-box}
@@ -64,9 +66,10 @@ html[data-lang=en] .lg span:nth-of-type(1),html[data-lang=ru] .lg span:nth-of-ty
 html[data-lang=ru] .lg i{transform:translateX(100%)}
 .tg{position:relative;flex:none;width:46px;height:26px;padding:0;border-radius:99px;border:1px solid var(--line);background:var(--hover);transition:background-color .3s,border-color .3s}
 .tg:hover{border-color:var(--faint)}
-.tg i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1),background-color .3s,color .3s}
-.tg svg{grid-area:1/1;width:14px;height:14px;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
-.tg .mn{opacity:0;transform:rotate(-70deg) scale(.4)}
+.tg i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .45s cubic-bezier(.3,1.5,.5,1),background-color .3s}
+.tg svg{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--bg);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s,color .3s}
+.tg .sn{left:5px}
+.tg .mn{left:25px;opacity:0;transform:rotate(-70deg) scale(.4)}
 [data-theme=dark] .tg .sn{opacity:0;transform:rotate(90deg) scale(.4)}
 [data-theme=dark] .tg .mn{opacity:1;transform:none}
 .tg:active i{transform:scaleX(1.2)}
@@ -211,19 +214,62 @@ html.ctl .snap{cursor:none}
 .case .end .next:hover{transform:translateX(6px)}
 .case .end .next[hidden]{display:none}
 .case .end .next{margin-left:auto}
-@media(max-width:900px){
+@media(min-width:721px) and (max-width:1100px){
+:root{--px:32px}
+.work{grid-template-columns:min(480px,38vw) minmax(0,1fr)}
+.info h3,.info p,.row{padding-left:var(--px)}
+}
+@media(max-width:720px){
 .case .sec,.case .meta{grid-template-columns:1fr}
 .case .pains{grid-template-columns:1fr}
 html{scroll-snap-type:y proximity}
 :root{--hd:64px;--px:20px}
-nav{gap:16px}
 .dots{display:none}
 section{height:auto;min-height:100svh}
-.work{grid-template-columns:1fr}
-.info{border-right:0;border-bottom:1px solid var(--line);padding-bottom:0}
-.snap{overflow-x:auto;justify-content:flex-start;padding:12px}
-.stage{flex:none;width:900px;height:auto;aspect-ratio:1358/var(--sh)}
 .hero{padding-left:var(--px)}
+/* header: logo + burger, everything else lives in the full-screen menu */
+header{grid-template-columns:1fr auto}
+.logo,.burger{position:relative;z-index:1}
+.burger{display:block;width:40px;height:40px;margin-right:-8px}
+.burger i{position:absolute;left:9px;right:9px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.2,.5,1),top .35s cubic-bezier(.3,1.2,.5,1)}
+.burger i:nth-child(1){top:15px}
+.burger i:nth-child(2){top:23px}
+.menu-open .burger i:nth-child(1){top:19px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:19px;transform:rotate(-45deg)}
+.menu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:0;padding:calc(var(--hd) + env(safe-area-inset-top,0px) + 28px) var(--px) calc(28px + env(safe-area-inset-bottom,0px));background:var(--bg);opacity:0;visibility:hidden;pointer-events:none;overflow-y:auto;transition:opacity .3s,visibility .3s}
+.menu-open .menu{opacity:1;visibility:visible;pointer-events:auto}
+body.menu-open{overflow:hidden}
+.menu nav{flex-direction:column;align-items:stretch;gap:0;font:700 clamp(18px,5.5vw,28px)/1.2 var(--h);letter-spacing:-.03em;border-bottom:1px solid var(--line)}
+.menu nav a{display:block;padding:16px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1)}
+.menu nav a::after{display:none}
+.menu-open .menu nav a{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms + 120ms)}
+.menu .right{flex-direction:column;align-items:stretch;gap:12px;margin-top:auto;padding-top:32px;justify-self:auto}
+.menu .tg,.menu .lg{width:100%;height:40px}
+.menu .tg i{top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/2);height:auto;border-radius:99px}
+:root[data-theme=dark] .menu .tg i,:root[data-theme=dark] .menu .tg:active i{transform:translateX(100%)}
+.menu .tg:active i{transform:none}
+.menu .tg svg{width:18px;height:18px;margin-top:-9px;opacity:1;transform:none;color:var(--mute)}
+.menu .tg .sn{left:calc(25% - 9px)}
+.menu .tg .mn{left:calc(75% - 9px)}
+:root:not([data-theme=dark]) .menu .tg .sn,:root[data-theme=dark] .menu .tg .mn{color:var(--bg)}
+:root[data-theme=dark] .menu .tg .sn{opacity:1;transform:none}
+.menu .lg{font-size:14px}
+/* work blocks: description + image block fit one screen */
+.work{display:flex;flex-direction:column;height:100svh;min-height:0}
+.info{flex:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
+.info h3{padding:12px var(--px) 0;font-size:18px}
+.info p{padding:0 var(--px);margin-top:8px;font:400 13px/1.35 var(--b)}
+.info p+p{margin-top:.6em}
+.tbl{margin-top:12px}
+.row{grid-template-columns:26% 1fr;gap:8px;padding:8px var(--px);font:500 13px/1.35 var(--b)}
+.snap{flex:1;min-height:0;container-type:size;justify-content:center;align-items:center;overflow:visible;padding:8px 12px 12px}
+.stage{height:min(100cqh,calc(100cqw*var(--sh)/1358))}
+}
+@media(max-width:720px) and (max-height:720px){
+.info h3{padding-top:8px;font-size:16px}
+.info p{font-size:12px;line-height:1.3;margin-top:6px}
+.tbl{margin-top:8px}
+.row{padding:5px var(--px);font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
@@ -239,15 +285,18 @@ section{height:auto;min-height:100svh}
       <path class="l-bar" d="M37.3439 0V24H40.0106V2.18182H42.6772V24H45.3439V2.18182H48.0106V24H50.6772V0H37.3439Z" fill="currentColor"/>
     </svg>
   </a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <div class="menu" id="menu">
   <nav aria-label="Main">
-    <a href="#about" data-s="about">About</a>
-    <a href="#gws" data-s="work">Works</a>
-    <a href="#contacts" data-s="contacts">Contacts</a>
-    <a id="resume" href="Olim_Ruzibaev_Resume.pdf" data-href-en="Olim_Ruzibaev_Resume.pdf" data-href-ru="Olim_Ruzibaev_Resume-ru.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="#about" data-s="about" style="--i:0">About</a>
+    <a href="#gws" data-s="work" style="--i:1">Works</a>
+    <a href="#contacts" data-s="contacts" style="--i:2">Contacts</a>
+    <a id="resume" style="--i:3" href="Olim_Ruzibaev_Resume.pdf" data-href-en="Olim_Ruzibaev_Resume.pdf" data-href-ru="Olim_Ruzibaev_Resume-ru.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
   <div class="right">
-    <button class="tg" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><i><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="mn" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></i></button>
+    <button class="tg" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><i></i><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="mn" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="lg" type="button" aria-label="Switch language / Сменить язык"><span>EN</span><span>RU</span><i></i></button>
+  </div>
   </div>
 </header>
 <nav class="dots" aria-label="Blocks"></nav>
@@ -417,7 +466,7 @@ let th='light';try{th=localStorage.getItem('theme')==='dark'?'dark':'light'}catc
 const tg=$('.tg'),setT=(t,s)=>{document.documentElement.dataset.theme=t;tg.setAttribute('aria-checked',t==='dark');if(s)try{localStorage.setItem('theme',t)}catch(_){}};
 setT(th);tg.onclick=()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark',1);
 const secs=$$('main>section'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const desk=()=>matchMedia('(min-width:901px) and (min-height:560px) and (pointer:fine)').matches;
+const desk=()=>matchMedia('(min-width:721px) and (min-height:560px) and (pointer:fine)').matches;
 
 
 /* block indicator */
@@ -425,7 +474,7 @@ const dots=$('.dots');
 secs.forEach((s,i)=>{const b=document.createElement('button');b.dataset.l=s.dataset.l;b.setAttribute('aria-label',s.dataset.l);b.onclick=()=>go(i);dots.append(b)});
 
 /* one scroll = one block: eased, instant-start animation */
-const mq=matchMedia('(min-width:901px) and (min-height:560px) and (pointer:fine)');
+const mq=matchMedia('(min-width:721px) and (min-height:560px) and (pointer:fine)');
 const syncCtl=()=>document.documentElement.classList.toggle('ctl',mq.matches);syncCtl();mq.addEventListener('change',syncCtl);
 let idx=0,anim=false,raf=0,lastW=0,lastD=0,settle,retIdx=0,caseOpen=false,curCase=null;
 const secTop=i=>secs[i].getBoundingClientRect().top+scrollY;
@@ -498,6 +547,13 @@ function setLang(l,save){lang=l;const de=document.documentElement;de.lang=l;de.d
  if(save)try{localStorage.setItem('lang',l)}catch(_){}}
 $('.lg').onclick=()=>setLang(lang==='ru'?'en':'ru',true);
 setLang(lang);
+/* burger menu (mobile) */
+const burger=$('.burger');
+function setMenu(o){document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o)}
+burger.onclick=()=>setMenu(!document.body.classList.contains('menu-open'));
+$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+matchMedia('(min-width:721px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 /* decode big screenshots up front so nothing hitches mid-transition */
 addEventListener('load',()=>$$('.stage img').forEach(im=>im.decode&&im.decode().catch(()=>{})));
 
