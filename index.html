@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(()=>{
+ // Navigation stays independent of all speculative requests.
+ if(location.hash==='#smartup')return;
+ if(HTMLScriptElement.supports?.('speculationrules')){
+  const rules=document.createElement('script');
+  rules.type='speculationrules';
+  rules.textContent=JSON.stringify({prerender:[{source:'list',urls:['smartup.html'],eagerness:'immediate'}]});
+  document.head.append(rules);
+ }else{
+  let ru=false;
+  try{ru=localStorage.getItem('lang')==='ru'}catch{}
+  for(const url of ['smartup.html',ru?'smartup-assets/cover-ru-5fce6e70a7.svg':'smartup-assets/cover-en-d9f2223ec4.svg']){
+   const hint=document.createElement('link');
+   hint.rel='prefetch';hint.href=url;hint.fetchPriority='low';
+   document.head.append(hint);
+  }
+ }
+})();
+</script>
 <title>Olim Ruzibaev — Product designer</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
